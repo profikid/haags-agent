@@ -45,13 +45,16 @@
   }
 
   // Translate a string using all rules in order. Inputs are immutable.
+  // We use String.prototype.replace.call to avoid relying on RegExp.prototype.replace,
+  // which is a recent addition (ES2024+) and not present in older runtimes / some test envs.
   function translate(input) {
     if (input == null) return "";
     if (typeof input !== "string") input = String(input);
     let s = input;
+    const replace = String.prototype.replace;
     for (let i = 0; i < RULES.length; i++) {
       const rule = RULES[i];
-      s = rule[0].replace ? s.replace(rule[0], rule[1]) : s;
+      s = replace.call(s, rule[0], rule[1]);
     }
     return s;
   }
