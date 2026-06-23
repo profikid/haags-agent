@@ -1,0 +1,21 @@
+services:
+  haags:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: haags:latest
+    container_name: haags
+    restart: unless-stopped
+    expose:
+      - "80"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.haags.rule=Host(`haags.agent.profikid.nl`)
+      - traefik.http.routers.haags.entrypoints=websecure
+      - traefik.http.routers.haags.tls.certresolver=letsencrypt
+      - traefik.http.services.haags.loadbalancer.server.port=80
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

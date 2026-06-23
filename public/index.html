@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f97316" />
+<title>Haags Vertaler — Plat Haags praote</title>
+<meta name="description" content="Vertaal Nederlands naa Haags. Eine 1-op-1 poâh van Q42 zien beroemde HaagsTranslator." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E🦦%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>
+      <span class="logo">🦦</span>
+      <span class="title">Haags Vertaler</span>
+    </h1>
+    <p class="tagline">Van Nederlands naa Haags — in uw browâh, zondâh server.</p>
+
+    <p class="subtitle">
+      Eine poâh van
+      <a href="https://github.com/Q42/HaagsTranslator" target="_blank" rel="noopener">Q42 zien HaagsTranslator</a>
+      (C#, .NET). De regels lope allemaal in je eigen browser.
+    </p>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <section class="card" aria-labelledby="input-h">
+    <div class="card-head">
+      <h2 id="input-h">Nederlands</h2>
+      <span class="counter" id="in-counter" aria-live="polite">0 tekens</span>
+    </div>
+    <textarea
+      id="input"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      placeholder="Plak of typ een stukkie tekst hier…"
+      aria-label="Nederlandse invoertekst"
+    ></textarea>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="btn-sample" title="Vul een voâhbeeldzin">Voâhbeeld</button>
+      <button type="button" class="btn ghost" id="btn-clear" title="Wissen">Wissen</button>
+      <button type="button" class="btn primary" id="btn-copy-out" title="Kopieâr naa klembord">Kopieâr</button>
+    </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">→</div>
+
+  <section class="card" aria-labelledby="output-h">
+    <div class="card-head">
+      <h2 id="output-h">Haags</h2>
+      <span class="counter" id="out-counter" aria-live="polite">0 tekens</span>
+    </div>
+    <textarea
+      id="output"
+      spellcheck="false"
+      readonly
+      placeholder="De Haagse vertaling komt hier te staan…"
+      aria-label="Haagse vertaalde tekst"
+    ></textarea>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="btn-copy-out2" title="Kopieâr naa klembord">Kopieâr</button>
+      <button type="button" class="btn ghost" id="btn-swap" title="Zet Haags terug in invoer">Omdraaie</button>
+    </div>
+  </section>
+</main>
+
+<section class="examples card" aria-labelledby="examples-h">
+  <div class="card-head">
+    <h2 id="examples-h">Snelle voâhbeelden</h2>
+  </div>
+  <div class="chips" role="list">
+    <button type="button" class="chip" data-sample="ADO Den Haag speelt vandaag in het uitverkochte Kuip.">ADO Den Haag speelt vandaag…</button>
+    <button type="button" class="chip" data-sample="Ik houd van jou, goude vrouw voor jou val ik flauw.">Ik houd van jou…</button>
+    <button type="button" class="chip" data-sample="Het eerste boekje verscheen tien jaar geleden. Sinds die tijd is er veel veranderd in Den Haag.">Het eerste boekje verscheen…</button>
+    <button type="button" class="chip" data-sample="The Hague is beautiful. Let's grab a kopje koffie.">The Hague is beautiful…</button>
+    <button type="button" class="chip" data-sample="Een biertje is net zo gezond als een bruine boterham, alleen veel slapper.">Een biertje is net zo gezond…</button>
+    <button type="button" class="chip" data-sample="De tram rijdt langzaam. Mooie duur hier.">De tram rijdt langzaam…</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>
+    Gebaseerd op 'Ut groen geile boekie' door Sjaak Bral, Marnix Rueb &amp; Robert-Jan Rueb.
+    Mark van Straten &amp; Roelf-Jan de Vries (Q42).
+    Deze poâh: <a href="https://github.com/" target="_blank" rel="noopener">github</a> · <span id="rule-count">…</span> regels.
+  </p>
+</footer>
+
+<script src="xregexp-shim.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
